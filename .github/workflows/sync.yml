@@ -1,0 +1,26 @@
+name: sync-site
+on:
+  push:
+    paths:
+      - .github/workflows/sync.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the live files
+        run: |
+          for f in index.html styles.css app.js; do
+            curl -fsSL "https://cleanshot-eight.vercel.app/$f" -o "$f"
+          done
+          ls -la index.html styles.css app.js
+      - name: Commit
+        run: |
+          git config user.name "cleanshot-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html styles.css app.js
+          git commit -m "Sync site source from the live deploy" || echo "nothing to commit"
+          git push

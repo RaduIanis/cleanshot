@@ -8,8 +8,8 @@ Every hit is listed. Untick what is fine, drag on the image to cover anything it
 
 Everything runs in your browser. There is no server and no upload. OCR: Tesseract.js (WebAssembly). Faces: face-api.js TinyFaceDetector. The blur is drawn into a fresh canvas, so it is baked into the downloaded file.
 
-Live: https://cleanshot-eight.vercel.app
+Live demo: https://cleanshot-eight.vercel.app
 
-It is one file (index.html). Host it anywhere static.
+Files: `index.html`, `styles.css`, `app.js`. Host it anywhere static.
 
 MIT
